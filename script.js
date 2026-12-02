@@ -35,7 +35,8 @@ const projects=[
  {category:'Web',title:'Web development projects',summary:'Responsive websites and browser tools.',features:['Scientific calculator','Restaurant website with menu and booking form','Portfolio, commercial site, and text-to-speech converter'],stack:'HTML · CSS · JavaScript · Bootstrap · React.js · Web Speech API'}
 ];
 const cards=[...document.querySelectorAll('.work-item')];
-cards.forEach((card,index)=>{const art=card.querySelector('.work-art');art.dataset.index=String(index+1).padStart(2,'0');art.addEventListener('pointermove',event=>{const box=art.getBoundingClientRect();art.style.setProperty('--pointer-x',`${event.clientX-box.left}px`);art.style.setProperty('--pointer-y',`${event.clientY-box.top}px`)});art.addEventListener('pointerleave',()=>{art.style.removeProperty('--pointer-x');art.style.removeProperty('--pointer-y')})});
+const spatialMotion=window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
+cards.forEach((card,index)=>{const art=card.querySelector('.work-art');art.dataset.index=String(index+1).padStart(2,'0');art.addEventListener('pointermove',event=>{const box=art.getBoundingClientRect();art.style.setProperty('--pointer-x',`${event.clientX-box.left}px`);art.style.setProperty('--pointer-y',`${event.clientY-box.top}px`);if(spatialMotion){const x=(event.clientX-box.left)/box.width-.5,y=(event.clientY-box.top)/box.height-.5;art.style.setProperty('--art-rx',`${(-y*7).toFixed(2)}deg`);art.style.setProperty('--art-ry',`${(x*7).toFixed(2)}deg`)}});art.addEventListener('pointerleave',()=>{art.style.removeProperty('--pointer-x');art.style.removeProperty('--pointer-y');art.style.removeProperty('--art-rx');art.style.removeProperty('--art-ry')})});
 const filters=document.createElement('div');filters.className='project-filters';filters.setAttribute('role','group');filters.setAttribute('aria-label','Filter projects');
 ['All','Mobile','AI / ML','Systems','Web'].forEach((name,index)=>{const button=document.createElement('button');button.type='button';button.textContent=name;button.className='filter-button'+(index===0?' active':'');button.setAttribute('aria-pressed',String(index===0));button.addEventListener('click',()=>{filters.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});cards.forEach((card,i)=>{card.hidden=name!=='All'&&projects[i].category!==name})});filters.append(button)});
 document.querySelector('.work-list').before(filters);
@@ -47,3 +48,35 @@ const revealTargets=document.querySelectorAll('.work-item,.stack-card,.about-cop
 
 const hrmsArt=document.querySelector('.hrms-art');
 if(hrmsArt){const moduleButtons=[...hrmsArt.querySelectorAll('.hrms-modules button')];moduleButtons.forEach((button,index)=>button.addEventListener('click',()=>{moduleButtons.forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',String(item===button))});hrmsArt.querySelector('.hrms-display-label').textContent=`ACTIVE MODULE / ${String(index+1).padStart(2,'0')}`;hrmsArt.querySelector('.hrms-display strong').textContent=button.dataset.title;hrmsArt.querySelector('.hrms-display p').textContent=button.dataset.copy}))}
+
+const heroVisual=document.querySelector('.hero-visual');
+if(heroVisual&&spatialMotion){
+  const stage=heroVisual.querySelector('.hero-stage');
+  const current={x:-13,y:21,offset:0},target={x:-13,y:21,offset:0};
+  let frame=0;
+  const render=()=>{
+    current.x+=(target.x-current.x)*.12;
+    current.y+=(target.y-current.y)*.12;
+    current.offset+=(target.offset-current.offset)*.12;
+    stage.style.setProperty('--scene-rx',`${current.x.toFixed(2)}deg`);
+    stage.style.setProperty('--scene-ry',`${current.y.toFixed(2)}deg`);
+    stage.style.setProperty('--scene-y',`${current.offset.toFixed(2)}px`);
+    if(Math.abs(target.x-current.x)+Math.abs(target.y-current.y)+Math.abs(target.offset-current.offset)>.06)frame=requestAnimationFrame(render);
+    else frame=0;
+  };
+  const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
+  heroVisual.addEventListener('pointermove',event=>{
+    const bounds=heroVisual.getBoundingClientRect();
+    const x=(event.clientX-bounds.left)/bounds.width-.5;
+    const y=(event.clientY-bounds.top)/bounds.height-.5;
+    target.x=-13-y*16;
+    target.y=21+x*28;
+    queue();
+  });
+  heroVisual.addEventListener('pointerleave',()=>{target.x=-13;target.y=21;queue()});
+  addEventListener('scroll',()=>{
+    const top=heroVisual.getBoundingClientRect().top;
+    target.offset=Math.max(-12,Math.min(16,-top*.035));
+    queue();
+  },{passive:true});
+}
