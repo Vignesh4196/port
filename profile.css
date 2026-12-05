@@ -1,0 +1,11 @@
+.hero-identity{position:relative;display:flex;align-items:center;gap:18px;max-width:530px;min-height:126px;margin:0 0 30px;padding:10px 18px 10px 10px;border:1px solid #40543b;background:linear-gradient(115deg,#192b28,#11191e 68%);box-shadow:8px 9px 0 #223427,0 20px 45px #0006}
+.hero-identity:after{content:'PROFILE / 01';position:absolute;top:11px;right:12px;color:#73986d;font:7px var(--mono);letter-spacing:.1em}
+.hero-identity-photo{position:relative;flex:none;width:104px;height:104px;overflow:hidden;border:1px solid #6e9452;background:radial-gradient(circle at 50% 36%,#52714a,#1c312d 70%);border-radius:7px}
+.hero-identity-photo img{position:absolute;width:126px;height:auto;max-width:none;left:50%;top:-13px;transform:translateX(-50%);filter:drop-shadow(0 8px 10px #0007)}
+.hero-identity-copy{min-width:0;padding-top:8px}.hero-identity-copy span{display:block;color:var(--lime);font:8px var(--mono);letter-spacing:.12em}.hero-identity-copy strong{display:block;margin:7px 0 4px;color:#f0f6ec;font:600 18px/1.1 var(--display)}.hero-identity-copy p{margin:0;color:#a9b7ad;font-size:11px;line-height:1.45;max-width:345px}
+.hero-main{padding-top:27px}.hero h1{margin-top:21px}.hero-desc{max-width:470px}.hero-actions{flex-wrap:wrap}
+.about{padding-top:92px;padding-bottom:112px}
+.outline-text{-webkit-text-stroke:1.8px #b9cbd4}
+@supports not (-webkit-text-stroke:1px #000){.outline-text{color:#b9cbd4}}
+@media(max-width:760px){.hero-main{padding-top:24px}.hero-identity{margin-bottom:28px;max-width:100%;min-height:98px}.hero-identity-photo{width:77px;height:77px}.hero-identity-photo img{width:96px;top:-10px}.hero-identity-copy strong{font-size:14px}.hero-identity-copy p{font-size:9px}.hero h1{margin-top:20px}.about{padding-top:70px;padding-bottom:85px}}
+@media(max-width:390px){.hero-identity{gap:11px;padding-right:9px}.hero-identity:after{display:none}.hero-identity-photo{width:68px;height:73px}.hero-identity-photo img{width:88px;top:-9px}.hero-identity-copy strong{font-size:12px}.hero-identity-copy p{font-size:8px}}
