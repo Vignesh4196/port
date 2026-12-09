@@ -1,0 +1,21 @@
+/* Whole-page panels travel in perspective as the visitor scrolls. */
+.site-frame{overflow:clip}
+.about{min-height:calc(100vh - 80px);align-items:center;padding-top:60px;padding-bottom:80px}
+.about-name{margin:0 0 18px!important;color:var(--lime)!important;font:10px var(--mono)!important;letter-spacing:.13em}
+.hero{padding-top:30px}
+.hero-main{padding-top:26px}
+.page-motion-active .hero.is-scroll-scene{height:auto;padding-top:30px}
+.page-motion-active .hero.is-scroll-scene .hero-grid{position:relative;height:auto;min-height:0}
+.page-motion-active .hero.is-scroll-scene .hero-main{opacity:1;transform:none}
+.page-motion-active .hero.is-scroll-scene .hero-visual{transform:none}
+.page-motion-active .hero.is-scroll-scene .hero-kicker,.page-motion-active .hero.is-scroll-scene .hero-foot{position:static}
+.page-motion-active .hero.is-scroll-scene:after{display:none}
+.page-motion-active .page-scene{transform:perspective(1350px) translate3d(var(--page-x,0px),var(--page-y,0px),var(--page-z,0px)) rotateX(var(--page-rx,0deg)) rotateY(var(--page-ry,0deg));opacity:var(--page-opacity,1);transform-origin:50% 50%;backface-visibility:hidden;will-change:transform,opacity}
+.page-motion-active .about,.page-motion-active .hero{background:#0c1218;box-shadow:0 35px 90px #0009;outline:1px solid #34444a}
+.page-motion-active .work-item{background:#0c1218;box-shadow:0 25px 75px #0008}
+.page-motion-active .stack-section>.wrap,.page-motion-active .experience-section>.wrap{background:#10151b;box-shadow:0 25px 75px #0007}
+.page-motion-active .experience-section>.wrap{background:#0d1218}
+.page-motion-active .contact-inner{background:#c8ff57}
+@media(min-width:761px){.work-item{min-height:76vh;align-items:center}.stack-section,.experience-section{min-height:85vh}}
+@media(max-width:760px){.about{min-height:0;padding-top:45px;padding-bottom:60px}.hero{padding-top:20px}.hero-main{padding-top:25px}.page-motion-active .about,.page-motion-active .hero{outline:0}.page-motion-active .work-item{box-shadow:0 12px 35px #0006}}
+@media(prefers-reduced-motion:reduce){.page-scene{transform:none!important;opacity:1!important;will-change:auto!important}}

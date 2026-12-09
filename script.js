@@ -52,59 +52,24 @@ if(hrmsArt){const moduleButtons=[...hrmsArt.querySelectorAll('.hrms-modules butt
 const heroVisual=document.querySelector('.hero-visual');
 if(heroVisual&&spatialMotion){
   const stage=heroVisual.querySelector('.hero-stage');
-  const heroSection=heroVisual.closest('.hero');
-  const scrollScene=matchMedia('(min-width:761px) and (min-height:650px) and (prefers-reduced-motion:no-preference)');
-  const current={x:-13,y:21,offset:0},target={x:-13,y:21,offset:0};
-  let scrollProgress=0,pointerX=0,pointerY=0,pointerInside=false;
+  const current={x:-13,y:21},target={x:-13,y:21};
   let frame=0;
   const render=()=>{
     current.x+=(target.x-current.x)*.12;
     current.y+=(target.y-current.y)*.12;
-    current.offset+=(target.offset-current.offset)*.12;
     stage.style.setProperty('--scene-rx',`${current.x.toFixed(2)}deg`);
     stage.style.setProperty('--scene-ry',`${current.y.toFixed(2)}deg`);
-    stage.style.setProperty('--scene-y',`${current.offset.toFixed(2)}px`);
-    if(Math.abs(target.x-current.x)+Math.abs(target.y-current.y)+Math.abs(target.offset-current.offset)>.06)frame=requestAnimationFrame(render);
+    if(Math.abs(target.x-current.x)+Math.abs(target.y-current.y)>.06)frame=requestAnimationFrame(render);
     else frame=0;
   };
   const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
-  const updateTargets=()=>{
-    target.x=-13-scrollProgress*12-(pointerInside?pointerY*16:0);
-    target.y=21+scrollProgress*29+(pointerInside?pointerX*28:0);
-    target.offset=-scrollProgress*42;
-    queue();
-  };
   heroVisual.addEventListener('pointermove',event=>{
     const bounds=heroVisual.getBoundingClientRect();
-    pointerX=(event.clientX-bounds.left)/bounds.width-.5;
-    pointerY=(event.clientY-bounds.top)/bounds.height-.5;
-    pointerInside=true;
-    updateTargets();
+    const x=(event.clientX-bounds.left)/bounds.width-.5;
+    const y=(event.clientY-bounds.top)/bounds.height-.5;
+    target.x=-13-y*16;
+    target.y=21+x*28;
+    queue();
   });
-  heroVisual.addEventListener('pointerleave',()=>{pointerInside=false;updateTargets()});
-  const updateScrollScene=()=>{
-    const active=scrollScene.matches;
-    heroSection.classList.toggle('is-scroll-scene',active);
-    if(active){
-      const bounds=heroSection.getBoundingClientRect();
-      const distance=Math.max(1,bounds.height-innerHeight);
-      scrollProgress=Math.max(0,Math.min(1,-bounds.top/distance));
-      heroSection.style.setProperty('--hero-progress',scrollProgress.toFixed(3));
-      heroSection.style.setProperty('--hero-copy-y',`${(-scrollProgress*56).toFixed(1)}px`);
-      heroSection.style.setProperty('--hero-copy-opacity',Math.max(0,1-scrollProgress*2.25).toFixed(3));
-      heroVisual.style.setProperty('--hero-visual-scale',(1+scrollProgress*.72).toFixed(3));
-      heroVisual.style.setProperty('--hero-visual-x',`${(-scrollProgress*340).toFixed(1)}px`);
-      heroVisual.style.setProperty('--hero-visual-y',`${(-scrollProgress*38).toFixed(1)}px`);
-    }else{
-      scrollProgress=0;
-      heroSection.removeAttribute('style');
-      heroVisual.removeAttribute('style');
-    }
-    updateTargets();
-  };
-  let scrollQueued=false;
-  addEventListener('scroll',()=>{if(!scrollQueued){scrollQueued=true;requestAnimationFrame(()=>{scrollQueued=false;updateScrollScene()})}},{passive:true});
-  addEventListener('resize',updateScrollScene);
-  scrollScene.addEventListener?.('change',updateScrollScene);
-  updateScrollScene();
+  heroVisual.addEventListener('pointerleave',()=>{target.x=-13;target.y=21;queue()});
 }
