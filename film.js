@@ -5,6 +5,7 @@
   const hero = document.querySelector('.hero-visual');
   const sceneSections = [
     ['.hero', 'INTRO'],
+    ['.build-sequence', 'CODE TO PRODUCT'],
     ['.work', 'SELECTED BUILDS'],
     ['.stack-section', 'TOOLKIT'],
     ['.about', 'THE DEVELOPER'],

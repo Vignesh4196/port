@@ -27,7 +27,7 @@
 
 /* Stronger, visible geometry at rest. */
 .hero-visual{perspective:720px;perspective-origin:50% 42%;background:radial-gradient(ellipse at 51% 56%,#24414b 0%,#101b27 56%,#080f17 100%)}
-.hero-visual::before{content:'3D SCENE / MOVE CURSOR';position:absolute;z-index:8;top:19px;left:22px;color:#d8ff9d;font:8px var(--mono);letter-spacing:.15em;text-shadow:0 0 12px #c8ff5799;pointer-events:none}
+.hero-visual::before{content:'SCROLL / EXPLORE DEPTH';position:absolute;z-index:8;top:19px;left:22px;color:#d8ff9d;font:8px var(--mono);letter-spacing:.15em;text-shadow:0 0 12px #c8ff5799;pointer-events:none}
 .hero-stage{transform:translateY(var(--scene-y,0px)) rotateX(var(--scene-rx,-13deg)) rotateY(var(--scene-ry,21deg))}
 .hero-stage::before{content:'';position:absolute;z-index:-1;width:85%;height:67%;left:7%;top:43%;border:1px solid #d7ff7b56;background-image:linear-gradient(#c8ff5721 1px,transparent 1px),linear-gradient(90deg,#c8ff5721 1px,transparent 1px);background-size:32px 32px;box-shadow:0 0 90px #c8ff5728;transform:rotateX(71deg) translateZ(-150px);opacity:.85}
 .scene-backplate{left:12%;right:12%;top:11%;bottom:12%;border:2px solid #c8ff5770;background:linear-gradient(135deg,#c8ff571a,#a2d9ff0d 50%,#ff6d9d16);box-shadow:12px 14px 0 #163b35,23px 26px 55px #000a;translate:0 0 -185px;transform:rotate(-9deg)}
