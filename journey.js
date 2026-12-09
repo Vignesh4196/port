@@ -44,7 +44,7 @@
     scene.dataset.side = side;
     scene.append(element);
     stage.append(scene);
-    scenes.push({ scene, start, end, label, side });
+    scenes.push({ scene, element, start, end, label, side });
   };
   add(about, 0, 1, '01 / PROFILE', -1);
   add(story, 1, 5, '02 / CODE TO PRODUCT', 1);
@@ -67,41 +67,57 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
   const top = () => journey.getBoundingClientRect().top + scrollY;
-  const seek = unit => scrollTo({ top: top() + unit * innerHeight, behavior: reduced.matches ? 'instant' : 'smooth' });
-  const fit = () => { journey.style.height = `${15 * innerHeight}px`; update(); };
-  let queued = false;
-  function update() {
-    queued = false;
-    const time = Math.max(0, Math.min(14, (scrollY - top()) / innerHeight));
-    const nextIndex = scenes.findIndex(item => time < item.end);
-    const activeIndex = nextIndex < 0 ? scenes.length - 1 : nextIndex;
-    const boundaryIndex = scenes.findIndex((item, index) => index < scenes.length - 1 && Math.abs(time - item.end) <= .18);
-    const wipe = boundaryIndex >= 0 ? smooth(scenes[boundaryIndex].end - .18, scenes[boundaryIndex].end + .18, time) : 0;
-    const strongest = boundaryIndex >= 0 ? scenes[boundaryIndex + (wipe >= .5 ? 1 : 0)] : scenes[activeIndex];
+  let unitPixels = innerHeight * 1.9;
+  const seek = unit => scrollTo(0, top() + unit * unitPixels);
+  const fit = () => { unitPixels = innerHeight * 1.9; journey.style.height = `${14 * unitPixels + innerHeight}px`; render(playhead); onScroll(); };
+  let targetTime = 0;
+  let playhead = 0;
+  let frame = 0;
+  function render(time) {
+    let strongest = scenes[0];
+    let highest = -1;
     for (const [index, item] of scenes.entries()) {
       const scene = item.scene;
-      const outgoing = index === boundaryIndex;
-      const incoming = index === boundaryIndex + 1 && boundaryIndex >= 0;
-      const visible = boundaryIndex >= 0 ? outgoing || incoming : index === activeIndex;
-      const interactive = boundaryIndex >= 0 ? (wipe >= .65 ? incoming : outgoing) : index === activeIndex;
-      scene.style.opacity = visible ? '1' : '0';
-      scene.style.visibility = visible ? 'visible' : 'hidden';
-      scene.style.zIndex = incoming ? '3' : '2';
-      scene.style.clipPath = incoming ? `inset(0 ${((1 - wipe) * 100).toFixed(2)}% 0 0)` : 'none';
-      scene.style.pointerEvents = interactive ? 'auto' : 'none';
-      scene.inert = !interactive;
+      const entered = item.start === 0 ? 1 : smooth(item.start - .03, item.start + .12, time);
+      const remaining = item.end === 14 ? 1 : 1 - smooth(item.end - .12, item.end + .03, time);
+      const opacity = Math.min(entered, remaining);
+      scene.style.opacity = opacity.toFixed(3);
+      scene.style.visibility = opacity < .004 ? 'hidden' : 'visible';
+      scene.style.zIndex = index + 2;
+      scene.style.pointerEvents = opacity > .75 ? 'auto' : 'none';
+      scene.inert = opacity <= .75;
+      scene.style.transform = `scale(${(.86 + entered * .14 + (1 - remaining) * .09).toFixed(3)})`;
+      scene.style.filter = `blur(${((1 - opacity) * 6).toFixed(2)}px)`;
       const local = clamp((time - item.start) / (item.end - item.start));
-      scene.style.setProperty('--object-x', `${((.5 - local) * 85).toFixed(1)}px`);
-      scene.style.setProperty('--object-turn', `${((.5 - local) * 25).toFixed(1)}deg`);
-      scene.style.setProperty('--object-scale', (.94 + Math.sin(local * Math.PI) * .07).toFixed(3));
+      scene.style.setProperty('--object-tilt', `${((.5 - local) * 12).toFixed(1)}deg`);
+      scene.style.setProperty('--object-scale', (.91 + Math.sin(local * Math.PI) * .12).toFixed(3));
+      const revealItems = item.element === work ? [...projectIndex.children] :
+        item.element === stack ? [...stack.querySelectorAll('.stack-card')] :
+        item.element === experience ? [...experience.querySelectorAll('.timeline article')] : [];
+      revealItems.forEach((child, childIndex) => {
+        const reveal = smooth(childIndex * .04, childIndex * .04 + .27, local);
+        child.style.opacity = (.22 + reveal * .78).toFixed(3);
+        child.style.transform = `perspective(900px) rotateX(${((1 - reveal) * 18).toFixed(1)}deg) scale(${(.94 + reveal * .06).toFixed(3)})`;
+      });
+      if (opacity > highest) { highest = opacity; strongest = item; }
     }
     label.textContent = strongest.label;
     bar.style.transform = `scaleX(${(time / 14).toFixed(4)})`;
     stage.classList.toggle('is-light', strongest.scene.contains(story) && time < 3.9);
     dispatchEvent(new CustomEvent('portfolio:story-progress', { detail: clamp((time - 1) / 4) }));
   }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-  addEventListener('scroll', queue, { passive: true });
+  const tick = () => {
+    frame = 0;
+    playhead += (targetTime - playhead) * .09;
+    if (Math.abs(targetTime - playhead) < .001) playhead = targetTime;
+    render(playhead);
+    if (playhead !== targetTime) frame = requestAnimationFrame(tick);
+  };
+  function onScroll() {
+    targetTime = Math.max(0, Math.min(14, (scrollY - top()) / unitPixels));
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', fit);
   fit();
 
