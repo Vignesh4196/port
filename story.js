@@ -7,6 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = x => Math.max(0, Math.min(1, x));
   const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  let forcedProgress = null;
   let queued = false;
   const paint = () => {
     queued = false;
@@ -19,7 +20,7 @@
     }
     section.classList.add('is-interactive');
     const bounds = section.getBoundingClientRect();
-    const progress = clamp(-bounds.top / Math.max(1, bounds.height - innerHeight));
+    const progress = forcedProgress === null ? clamp(-bounds.top / Math.max(1, bounds.height - innerHeight)) : forcedProgress;
     const emerge = smooth(.14, .38, progress);
     const converge = smooth(.46, .72, progress);
     const dark = smooth(.70, .86, progress);
@@ -66,6 +67,7 @@
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
+  addEventListener('portfolio:story-progress', event => { forcedProgress = clamp(event.detail); queue(); });
   reduced.addEventListener?.('change', queue);
   paint();
 })();
