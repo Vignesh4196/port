@@ -4,11 +4,10 @@
 
   const hero = document.querySelector('.hero-visual');
   const sceneSections = [
-    ['.hero', 'INTRO'],
-    ['.build-sequence', 'CODE TO PRODUCT'],
+    ['.about', 'PROFILE'],
+    ['.story', 'CODE TO PRODUCT'],
     ['.work', 'SELECTED BUILDS'],
     ['.stack-section', 'TOOLKIT'],
-    ['.about', 'THE DEVELOPER'],
     ['.experience-section', 'EXPERIENCE'],
     ['.contact', 'CONNECT'],
   ].map(([selector, label]) => ({ element: document.querySelector(selector), label }))
@@ -25,7 +24,7 @@
   const hud = document.createElement('div');
   hud.className = 'film-hud';
   hud.setAttribute('aria-hidden', 'true');
-  hud.innerHTML = '<span class="film-hud-scene">01 / INTRO</span><span class="film-hud-track"><i></i></span><span class="film-hud-time">00:00:00</span>';
+  hud.innerHTML = '<span class="film-hud-scene">01 / PROFILE</span><span class="film-hud-track"><i></i></span><span class="film-hud-time">00:00:00</span>';
   document.body.append(frame, grain, hud);
 
   const sceneLabel = hud.querySelector('.film-hud-scene');

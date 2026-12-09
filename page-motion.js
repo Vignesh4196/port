@@ -1,7 +1,7 @@
 (() => {
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const selectors = [
-    '.about', '.hero', '.ticker', '.build-stage-inner',
+    '.about',
     '.work .section-top', '.project-filters', '.work-item',
     '.stack-section > .wrap', '.experience-section > .wrap',
     '.contact-inner', '.footer',

@@ -48,28 +48,3 @@ const revealTargets=document.querySelectorAll('.work-item,.stack-card,.about-cop
 
 const hrmsArt=document.querySelector('.hrms-art');
 if(hrmsArt){const moduleButtons=[...hrmsArt.querySelectorAll('.hrms-modules button')];moduleButtons.forEach((button,index)=>button.addEventListener('click',()=>{moduleButtons.forEach(item=>{item.classList.toggle('active',item===button);item.setAttribute('aria-pressed',String(item===button))});hrmsArt.querySelector('.hrms-display-label').textContent=`ACTIVE MODULE / ${String(index+1).padStart(2,'0')}`;hrmsArt.querySelector('.hrms-display strong').textContent=button.dataset.title;hrmsArt.querySelector('.hrms-display p').textContent=button.dataset.copy}))}
-
-const heroVisual=document.querySelector('.hero-visual');
-if(heroVisual&&spatialMotion){
-  const stage=heroVisual.querySelector('.hero-stage');
-  const current={x:-13,y:21},target={x:-13,y:21};
-  let frame=0;
-  const render=()=>{
-    current.x+=(target.x-current.x)*.12;
-    current.y+=(target.y-current.y)*.12;
-    stage.style.setProperty('--scene-rx',`${current.x.toFixed(2)}deg`);
-    stage.style.setProperty('--scene-ry',`${current.y.toFixed(2)}deg`);
-    if(Math.abs(target.x-current.x)+Math.abs(target.y-current.y)>.06)frame=requestAnimationFrame(render);
-    else frame=0;
-  };
-  const queue=()=>{if(!frame)frame=requestAnimationFrame(render)};
-  heroVisual.addEventListener('pointermove',event=>{
-    const bounds=heroVisual.getBoundingClientRect();
-    const x=(event.clientX-bounds.left)/bounds.width-.5;
-    const y=(event.clientY-bounds.top)/bounds.height-.5;
-    target.x=-13-y*16;
-    target.y=21+x*28;
-    queue();
-  });
-  heroVisual.addEventListener('pointerleave',()=>{target.x=-13;target.y=21;queue()});
-}
