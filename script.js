@@ -90,10 +90,11 @@ if(heroVisual&&spatialMotion){
       const distance=Math.max(1,bounds.height-innerHeight);
       scrollProgress=Math.max(0,Math.min(1,-bounds.top/distance));
       heroSection.style.setProperty('--hero-progress',scrollProgress.toFixed(3));
-      heroSection.style.setProperty('--hero-copy-y',`${(-scrollProgress*22).toFixed(1)}px`);
-      heroVisual.style.setProperty('--hero-visual-scale',(1+scrollProgress*.23).toFixed(3));
-      heroVisual.style.setProperty('--hero-visual-x',`${(-scrollProgress*38).toFixed(1)}px`);
-      heroVisual.style.setProperty('--hero-visual-y',`${(-scrollProgress*26).toFixed(1)}px`);
+      heroSection.style.setProperty('--hero-copy-y',`${(-scrollProgress*56).toFixed(1)}px`);
+      heroSection.style.setProperty('--hero-copy-opacity',Math.max(0,1-scrollProgress*2.25).toFixed(3));
+      heroVisual.style.setProperty('--hero-visual-scale',(1+scrollProgress*.72).toFixed(3));
+      heroVisual.style.setProperty('--hero-visual-x',`${(-scrollProgress*340).toFixed(1)}px`);
+      heroVisual.style.setProperty('--hero-visual-y',`${(-scrollProgress*38).toFixed(1)}px`);
     }else{
       scrollProgress=0;
       heroSection.removeAttribute('style');

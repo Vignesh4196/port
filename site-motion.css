@@ -1,0 +1,21 @@
+/* Continuous scroll choreography for the entire portfolio. */
+.site-motion-ready .about,.site-motion-ready .work-item,.site-motion-ready .stack-section,.site-motion-ready .experience-section,.site-motion-ready .contact{perspective:1100px;perspective-origin:50% 45%}
+.site-motion-ready .hero.is-scroll-scene .hero-main{opacity:var(--hero-copy-opacity,1)}
+.site-motion-ready .about .cutout-stage{transform:translateY(var(--scene-lift,0px)) rotateY(var(--scene-tilt,0deg)) scale(var(--scene-scale,1));transform-origin:50% 50%;filter:drop-shadow(20px 25px 25px #0007);will-change:transform}
+.site-motion-ready .about .about-copy{transform:translateY(calc(var(--scene-lift,0px) * -.45));opacity:var(--scene-fade,1);will-change:transform,opacity}
+.site-motion-ready .work-item .work-art,.site-motion-ready .work-item.reverse .work-art{transform:translateY(var(--scene-lift,0px)) rotateX(calc(-3deg + var(--scene-tilt,0deg) * -.27)) rotateY(calc(7deg + var(--scene-tilt,0deg))) scale(var(--scene-scale,1));transform-origin:50% 50%;box-shadow:16px 25px 0 #192b31,35px 48px 65px #0009;filter:brightness(calc(.82 + var(--scene-scroll,.5) * .28));will-change:transform}
+.site-motion-ready .work-item .work-copy{transform:translateY(calc(var(--scene-lift,0px) * -.4));opacity:var(--scene-fade,1);will-change:transform,opacity}
+.site-motion-ready .stack-card{transform:translateY(var(--card-rise,0px)) rotateY(var(--card-tilt,0deg)) translateZ(var(--scene-depth,0px));box-shadow:10px 20px 35px #0008;will-change:transform}
+.site-motion-ready .experience-section .timeline article{transform:translateY(calc(var(--scene-lift,0px) * .55)) rotateX(calc(var(--scene-tilt,0deg) * -.45));transform-origin:50% 0;opacity:var(--scene-fade,1);will-change:transform,opacity}
+.site-motion-ready .contact .contact-orb{transform:translate3d(calc(var(--scene-lift,0px) * -1.7),calc(var(--scene-lift,0px) * .8),var(--scene-depth,0px)) rotateY(var(--scene-tilt,0deg)) scale(var(--scene-scale,1));animation:none;will-change:transform}
+.site-motion-ready .contact h2{transform:translateY(calc(var(--scene-lift,0px) * -.55));will-change:transform}
+@media(max-width:760px){
+  .site-motion-ready .about .cutout-stage{transform:translateY(calc(var(--scene-lift,0px) * .35)) rotateY(calc(var(--scene-tilt,0deg) * .35));filter:none}
+  .site-motion-ready .about .about-copy,.site-motion-ready .work-item .work-copy{transform:none;opacity:1}
+  .site-motion-ready .work-item .work-art,.site-motion-ready .work-item.reverse .work-art{transform:translateY(calc(var(--scene-lift,0px) * .25)) rotateY(calc(var(--scene-tilt,0deg) * .4)) scale(calc(.97 + var(--scene-scroll,.5) * .03));box-shadow:8px 12px 0 #192b31,15px 22px 30px #0007}
+  .site-motion-ready .stack-card{transform:translateY(calc(var(--card-rise,0px) * .25)) rotateY(calc(var(--card-tilt,0deg) * .4));box-shadow:3px 5px 15px #0004}
+  .site-motion-ready .experience-section .timeline article{transform:translateY(calc(var(--scene-lift,0px) * .18));opacity:1}
+  .site-motion-ready .contact .contact-orb{transform:translateY(calc(var(--scene-lift,0px) * .3))}
+  .site-motion-ready .contact h2{transform:none}
+}
+@media(prefers-reduced-motion:reduce){.about .cutout-stage,.work-item .work-art,.work-item.reverse .work-art,.stack-card,.experience-section .timeline article,.contact .contact-orb,.contact h2{transform:none!important;opacity:1!important}}
