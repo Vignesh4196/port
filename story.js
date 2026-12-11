@@ -64,7 +64,7 @@
       layer.style.setProperty('--z', `${z.toFixed(1)}px`);
     });
   };
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  const queue = () => { if (document.body.classList.contains('world-on')) return; if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   addEventListener('portfolio:story-progress', event => { forcedProgress = clamp(event.detail); queue(); });
