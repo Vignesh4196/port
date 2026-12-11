@@ -21,23 +21,44 @@ import resumeDataUrl from './resume.pdf';
   renderer.toneMappingExposure = 1.15;
 
   const chapters = [
-    { eyebrow: '01 / MEET THE DEVELOPER', title: 'Vignesh M.', copy: 'React Native and MERN developer in Chennai. I design and build mobile experiences, full-stack systems, and interfaces people can actually use.', action: 'Download resume', href: 'resume.pdf', download: true },
+    { eyebrow: '01 / MEET THE DEVELOPER', title: 'M. Vignesh', copy: 'React Native and MERN developer in Chennai. I design and build mobile experiences, full-stack systems, and interfaces people can actually use.', action: 'Download resume', href: 'resume.pdf', download: true },
     { eyebrow: '02 / HOW I BUILD', title: 'Code becomes a product.', copy: 'A connected journey from interface to API to data. Scroll through the work behind each experience.', action: 'Explore my projects', jump: 2 },
-    { eyebrow: '03 / MOBILE SYSTEMS', title: 'HRMS mobile app.', copy: 'Attendance, payroll, tasks, employee profiles, documents, and onboarding in one mobile workflow.', action: 'Explore this project', project: 0 },
-    { eyebrow: '04 / STREAMING', title: 'OTT platform.', copy: 'A cross-platform video experience with custom playback, history, subtitles, and adaptive streaming.', action: 'Explore this project', project: 1 },
-    { eyebrow: '05 / APPLIED AI', title: 'Cyberbullying detection.', copy: 'Text and image analysis combined in a practical moderation system.', action: 'Explore this project', project: 2 },
-    { eyebrow: '06 / SYSTEMS', title: 'Water monitoring.', copy: 'Pipeline monitoring, pressure alerts, and leak detection translated into a clear dashboard.', action: 'Explore this project', project: 3 },
-    { eyebrow: '07 / WEB', title: 'Web lab.', copy: 'Responsive websites and browser tools, from a calculator to text-to-speech.', action: 'Explore this project', project: 4 },
+    { eyebrow: '03 / FEATURED PROJECT 01', title: 'HRMS mobile app.', copy: 'A full-stack mobile HR system for payroll, attendance, tasks, employee profiles, documents, and onboarding.', action: 'Explore this project', project: 0 },
+    { eyebrow: '04 / FEATURED PROJECT 02', title: 'OTT streaming app.', copy: 'Cross-platform video with custom playback, watch history, my-list, subtitles, and adaptive streaming.', action: 'Explore this project', project: 1 },
+    { eyebrow: '05 / FEATURED PROJECT 03', title: 'Cyberbullying detection.', copy: 'A multimodal AI system combining text and image analysis for real-time moderation.', action: 'Explore this project', project: 2 },
+    { eyebrow: '06 / FEATURED PROJECT 04', title: 'Water pipeline monitoring.', copy: 'Pressure-drop alerts, leak detection, and a dashboard for pipeline monitoring and analysis.', action: 'Explore this project', project: 3 },
+    { eyebrow: '07 / FEATURED PROJECT 05', title: 'Web development lab.', copy: 'A calculator, restaurant website, portfolio, commercial site, and text-to-speech tool.', action: 'Explore this project', project: 4 },
     { eyebrow: '08 / EXPERIENCE', title: 'Learning by building.', copy: 'Billiontags Creations, GoGaga Entertainment, Leiten Technologies, and PWC International shaped my work alongside a B.E. in Computer Science.', action: 'Download resume', href: 'resume.pdf', download: true },
-    { eyebrow: '09 / TOOLKIT', title: 'Built across the stack.', copy: 'React Native, React, Node.js, Express, MongoDB, Python, and the tools needed to ship.', action: 'Download resume', href: 'resume.pdf', download: true },
-    { eyebrow: '10 / CONTACT', title: 'Let’s build something.', copy: 'Have a product, a project, or a good problem to solve? I would like to hear about it.', action: 'Get in touch', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=vigneshms9962%40gmail.com&su=Portfolio%20inquiry', external: true },
+    { eyebrow: '09 / SKILLS', title: 'Languages & tools.', copy: 'Java, JavaScript, Python, SQL, HTML, and CSS. I build with React Native, React, Node.js, Express, MongoDB, and MySQL.', action: 'See all skills', skills: true },
+    { eyebrow: '10 / CONTACT', title: 'Let’s build something.', copy: 'Email vigneshms9962@gmail.com or call +91 84282 76594. I would like to hear about your project.', action: 'Get in touch', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=vigneshms9962%40gmail.com&su=Portfolio%20inquiry', external: true },
+  ];
+  const chapterTags = [
+    ['Java', 'JavaScript', 'Python', 'SQL'],
+    ['React Native', 'Node.js', 'MongoDB'],
+    ['React Native', 'Node.js', 'Express', 'MongoDB'],
+    ['React Native', 'JavaScript', 'MongoDB'],
+    ['Python', 'PyTorch', 'TensorFlow', 'Flask'],
+    ['Python', 'MySQL', 'JavaScript'],
+    ['HTML', 'CSS', 'JavaScript', 'React'],
+    ['Billiontags', 'GoGaga', 'Leiten', 'PWC'],
+    ['Java', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'],
+    ['Email', 'GitHub', 'LinkedIn'],
+  ];
+  const skillGroups = [
+    ['Programming & queries', 'Java · JavaScript · Python · SQL'],
+    ['Web fundamentals', 'HTML · CSS'],
+    ['Mobile & frontend', 'React Native · React · Bootstrap'],
+    ['Backend', 'Node.js · Express.js · Spring Boot · JWT'],
+    ['Databases', 'MongoDB · MySQL'],
+    ['AI & ML', 'TensorFlow · PyTorch · OpenCV · NumPy · Flask'],
+    ['Tools & productivity', 'Git · VS Code · PowerShell/CMD · Netlify · Power BI · Tableau · MS Word · Excel'],
   ];
 
   const root = document.createElement('div');
   root.className = 'world-root';
   root.setAttribute('role', 'main');
-  root.setAttribute('aria-label', 'Vignesh M portfolio');
-  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">VIGNESH M <span> / REACT NATIVE + MERN</span></p><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-actions"><a class="world-action" href="#"></a><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div></div><div class="world-map" aria-hidden="true"><span class="world-map-label">SCROLL TO TRAVEL</span><i><b></b></i><span class="world-map-count">01 / 10</span></div></div>`;
+  root.setAttribute('aria-label', 'M. Vignesh portfolio');
+  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">M. VIGNESH <span> / REACT NATIVE + MERN</span></p><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-tags" aria-label="Skills and technologies"></div><div class="world-actions"><a class="world-action" href="#"></a><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a class="world-secondary world-phone" href="tel:+918428276594">CALL ↗</a></div></div><div class="world-map" aria-hidden="true"><span class="world-map-label">SCROLL TO TRAVEL</span><i><b></b></i><span class="world-map-count">01 / 10</span></div></div>`;
   document.querySelector('.site-frame').append(root);
   root.querySelector('.world-canvas').append(renderer.domElement);
   const stage = root.querySelector('.world-stage');
@@ -45,12 +66,21 @@ import resumeDataUrl from './resume.pdf';
   const eyebrow = root.querySelector('.world-eyebrow');
   const title = root.querySelector('.world-title');
   const copy = root.querySelector('.world-copy');
+  const tags = root.querySelector('.world-tags');
   const action = root.querySelector('.world-action');
+  const phoneLink = root.querySelector('.world-phone');
   const progressBar = root.querySelector('.world-map i b');
   const progressCount = root.querySelector('.world-map-count');
   document.body.classList.add('world-on');
   document.querySelector('.reading-progress')?.remove();
   document.querySelectorAll('.topbar a[download]').forEach(link => { link.href = resumeDataUrl; });
+  const skillsDialog = document.createElement('dialog');
+  skillsDialog.className = 'world-skills-dialog';
+  skillsDialog.setAttribute('aria-label', 'All skills and tools');
+  skillsDialog.innerHTML = `<div class="world-skills-head"><span>SKILLS / M. VIGNESH</span><button type="button" aria-label="Close skills">×</button></div><div class="world-skills-body"><p class="world-skills-kicker">MY TOOLKIT</p><h2>What I work with.</h2><div class="world-skills-grid">${skillGroups.map(([group, items]) => `<div><h3>${group}</h3><p>${items}</p></div>`).join('')}</div></div>`;
+  document.body.append(skillsDialog);
+  skillsDialog.querySelector('button').addEventListener('click', () => skillsDialog.close());
+  skillsDialog.addEventListener('click', event => { if (event.target === skillsDialog) skillsDialog.close(); });
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#081420');
@@ -227,9 +257,9 @@ import resumeDataUrl from './resume.pdf';
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: phoneImage, transparent: true, depthWrite: false }));
     sprite.scale.set(width, height, 1); sprite.position.set(x, y, z); parent.add(sprite); return sprite;
   };
-  phoneSprite(build, 3.4, 5.1, 3.0, 2.9, 1.4);
+  const buildPhone = phoneSprite(build, 3.4, 5.1, 3.0, 2.9, 1.4);
   const hrms = stations[2];
-  phoneSprite(hrms, 4.8, 7.2, 1.15, 3.6, 1.2);
+  const hrmsPhone = phoneSprite(hrms, 4.8, 7.2, 1.15, 3.6, 1.2);
   for (let i = 0; i < 4; i++) { box(hrms, 1.1, 1.2 + i * .4, 1.1, i % 2 ? materials.green : materials.blue, -4 + i * 1.2, .6 + i * .2, -1.4); }
 
   const ott = stations[3];
@@ -237,6 +267,8 @@ import resumeDataUrl from './resume.pdf';
   screen(ott, 7.8, 4.3, ottTexture, 0, 3.4, -1.42);
   box(ott, .28, 1.25, .32, materials.ink, 0, .78, -1.6);
   box(ott, 2.8, .18, 1.3, materials.ink, 0, .18, -1.6);
+  const ottPlayRing = new THREE.Mesh(new THREE.TorusGeometry(.92, .035, 8, 48), new THREE.MeshBasicMaterial({ color: '#baff53' }));
+  ottPlayRing.position.set(0, 3.4, -1.34); ott.add(ottPlayRing);
   for (let i = 0; i < 3; i++) box(ott, 1.35, .14, 1.85, materials.blue, -3.2 + i * 3.2, .1, 2.8);
 
   const ai = stations[4];
@@ -253,32 +285,38 @@ import resumeDataUrl from './resume.pdf';
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(2, 2, 3.8, 32), materials.blue); tank.position.set(-2.6, 2.1, -.8); tank.castShadow = true; water.add(tank);
   const tankTop = new THREE.Mesh(new THREE.CylinderGeometry(2.08, 2.08, .15, 32), materials.ink); tankTop.position.set(-2.6, 4.08, -.8); water.add(tankTop);
   const pipeMaterial = new THREE.MeshStandardMaterial({ color: '#51b8e7', metalness: .36, roughness: .32 });
-  const makePipe = (points, radius) => { const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))); const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, radius, 10, false), pipeMaterial); mesh.castShadow = true; water.add(mesh); };
-  makePipe([[-2.6, 1.5, -.8], [-.5, 1.5, -.8], [1, 1.5, 1], [3.4, 1.5, 1]], .22);
+  const makePipe = (points, radius) => { const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p))); const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, radius, 10, false), pipeMaterial); mesh.castShadow = true; water.add(mesh); return curve; };
+  const waterFlowPath = makePipe([[-2.6, 1.5, -.8], [-.5, 1.5, -.8], [1, 1.5, 1], [3.4, 1.5, 1]], .22);
   makePipe([[-2.6, 2.5, -.8], [0, 2.5, -.8], [2.4, 2.5, -1.7], [4, 2.5, -1.7]], .17);
+  const waterDrops = Array.from({ length: 4 }, () => { const drop = new THREE.Mesh(new THREE.SphereGeometry(.28, 16, 12), new THREE.MeshBasicMaterial({ color: '#bafffd' })); water.add(drop); return drop; });
   for (let i = 0; i < 4; i++) box(water, .55, .35 + i * .55, .55, materials.green, 1.2 + i * .78, .2 + i * .27, 2.9);
 
   const web = stations[6];
   box(web, 8.6, 5.5, .28, materials.ink, .2, 3.3, -1.2);
   screen(web, 8.25, 5.15, webTexture, .2, 3.3, -1.04);
   box(web, 5.5, .22, 2.3, materials.ink, .2, .2, 2.8);
+  const webCursor = box(web, .27, .27, .05, materials.lime, -3.1, 2.8, -.97);
 
   const stack = stations[8];
-  const stackNames = ['REACT', 'NODE', 'MONGO', 'PYTHON'];
+  const stackNames = ['LANGUAGES', 'MOBILE', 'BACKEND', 'DATABASES'];
+  const stackRings = [];
   stackNames.forEach((name, i) => {
     const x = -3.8 + i * 2.55;
     box(stack, 2.0, 1.0 + i * .32, 2.4, [materials.blue, materials.green, materials.navy, materials.lime][i], x, .5 + i * .16, 0);
     const plate = screen(stack, 1.85, .52, labelTexture(name), x, 1.2 + i * .32, 1.24);
     box(stack, 1.4, .2, 1.7, materials.ink, x, 1.2 + i * .32, -1.1);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.65, .045, 8, 32), new THREE.MeshBasicMaterial({ color: '#baff53' }));
+    ring.rotation.x = -Math.PI / 2; ring.position.set(x, 1.42 + i * .32, 0); stack.add(ring); stackRings.push(ring);
   });
 
   const roles = stations[7];
   const roleLabels = ['BILLIONTAGS', 'GOGAGA', 'LEITEN', 'PWC'];
+  const roleBeacons = [];
   roleLabels.forEach((name, i) => {
     const x = -3.6 + i * 2.4;
     box(roles, 1.85, 2.0 + i * .58, 2.1, i % 2 ? materials.blue : materials.navy, x, 1.0 + i * .29, 0);
     screen(roles, 1.72, .55, labelTexture(name), x, 1.5 + i * .58, 1.07);
-    box(roles, .5, .5, .5, materials.lime, x, 2.25 + i * .58, 0);
+    const beacon = box(roles, .5, .5, .5, materials.lime, x, 2.25 + i * .58, 0); roleBeacons.push(beacon);
     for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) {
       const height = 2.0 + i * .58;
       const y = .35 + row * .37;
@@ -292,6 +330,8 @@ import resumeDataUrl from './resume.pdf';
   const envelope = new THREE.Shape(); envelope.moveTo(-2.4, 0); envelope.lineTo(2.4, 0); envelope.lineTo(2.4, 2.5); envelope.lineTo(-2.4, 2.5); envelope.closePath();
   line(contactWorld, [[-2.35, 3.7, -.12], [0, 2.15, -.12], [2.35, 3.7, -.12]], '#1b5275');
   line(contactWorld, [[-2.35, 1.4, -.12], [0, 2.85, -.12], [2.35, 1.4, -.12]], '#1b5275');
+  const contactHalo = new THREE.Mesh(new THREE.TorusGeometry(2.65, .035, 8, 64), new THREE.MeshBasicMaterial({ color: '#baff53' }));
+  contactHalo.position.set(0, 2.6, -.09); contactWorld.add(contactHalo);
   for (let i = 0; i < 4; i++) box(contactWorld, .5, .5 + i * .45, .5, materials.lime, -4.5 + i * 3, .25 + i * .23, 2.9);
 
   const packetMaterial = new THREE.MeshStandardMaterial({ color: '#77c7a5', emissive: '#296d61', emissiveIntensity: .35 });
@@ -304,6 +344,7 @@ import resumeDataUrl from './resume.pdf';
   let frame = 0;
   let activeChapter = -1;
   let lastFrameTime = performance.now();
+  let lastDrawTime = 0;
   const jump = index => scrollTo(0, origin() + index * segmentPixels);
   const updateHud = index => {
     if (index === activeChapter) return;
@@ -312,13 +353,16 @@ import resumeDataUrl from './resume.pdf';
     eyebrow.textContent = chapter.eyebrow;
     title.textContent = chapter.title;
     copy.textContent = chapter.copy;
+    tags.replaceChildren(...chapterTags[index].map(label => { const item = document.createElement('span'); item.textContent = label; return item; }));
+    phoneLink.classList.toggle('is-visible', index === 9);
     action.textContent = chapter.action + ' ↗';
     action.removeAttribute('download');
     action.removeAttribute('target');
     action.removeAttribute('rel');
     if (chapter.jump !== undefined) { action.href = '#work'; action.onclick = event => { event.preventDefault(); jump(chapter.jump); }; }
     else if (chapter.project !== undefined) { action.href = '#project'; action.onclick = event => { event.preventDefault(); main.querySelectorAll('.work-item .case-link')[chapter.project]?.click(); }; }
-    else { action.onclick = null; action.href = chapter.download ? resumeDataUrl : chapter.href; if (chapter.download) action.download = 'Vignesh_M_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
+    else if (chapter.skills) { action.href = '#skills'; action.onclick = event => { event.preventDefault(); skillsDialog.showModal(); }; }
+    else { action.onclick = null; action.href = chapter.download ? resumeDataUrl : chapter.href; if (chapter.download) action.download = 'M_Vignesh_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
     hud.classList.remove('world-hud-pop');
     void hud.offsetWidth;
     hud.classList.add('world-hud-pop');
@@ -339,9 +383,13 @@ import resumeDataUrl from './resume.pdf';
   };
   const render = () => {
     frame = 0;
+    if (document.hidden) return;
     const now = performance.now();
+    const moving = Math.abs(target - playhead) > .0005;
+    if (!moving && now - lastDrawTime < (innerWidth < 760 ? 42 : 32)) { frame = requestAnimationFrame(render); return; }
     const elapsed = Math.min((now - lastFrameTime) / 1000, .12);
     lastFrameTime = now;
+    const time = now / 1000;
     playhead += (target - playhead) * (1 - Math.exp(-2.7 * elapsed));
     if (Math.abs(target - playhead) < .0005) playhead = target;
     const x = playhead * 16;
@@ -350,20 +398,37 @@ import resumeDataUrl from './resume.pdf';
     camera.zoom = 1.02 + Math.sin(playhead * .84) * .075;
     camera.updateProjectionMatrix();
     sun.position.x = x + 20;
-    packets.forEach((packet, i) => { packet.position.x = ((playhead * 8 + i * 22) % 167) - 8; packet.rotation.y = playhead * 1.5; });
-    layers.forEach((layer, i) => { layer.position.y = 1.35 + i * 1.1 + Math.sin(playhead * 2 + i) * .14; layer.rotation.y = -.18 + Math.sin(playhead + i) * .08; });
-    aiNodes.forEach((node, i) => { node.scale.setScalar(1 + Math.sin(playhead * 2.4 + i * .6) * .13); });
+    portraitPlane.position.y = 3.48 + Math.sin(time * .8) * .08;
+    portraitPlane.rotation.y = .22 + Math.sin(time * .5) * .025;
+    profileHalo.rotation.z = Math.sin(time * .6) * .075;
+    laptop.rotation.y = Math.sin(time * .45) * .035;
+    packets.forEach((packet, i) => { packet.position.x = ((time * 1.45 + i * 22) % 167) - 8; packet.rotation.y = time * .7 + i; });
+    layers.forEach((layer, i) => { layer.position.y = 1.35 + i * 1.1 + Math.sin(time * 1.1 + i) * .18; layer.rotation.y = -.18 + Math.sin(time * .65 + i) * .065; });
+    buildPhone.position.y = 2.9 + Math.sin(time * .95) * .2;
+    buildPhone.material.rotation = Math.sin(time * .65) * .035;
+    hrmsPhone.position.y = 3.6 + Math.sin(time * .8 + 1) * .23;
+    hrmsPhone.material.rotation = Math.sin(time * .55 + 1) * .035;
+    ottPlayRing.rotation.z = time * .22;
+    aiNodes.forEach((node, i) => { node.scale.setScalar(1 + Math.sin(time * 1.7 + i * .6) * .16); node.position.y = 1.1 + Math.floor(i / 4) * 1.45 + Math.sin(time * .7 + i) * .07; });
+    waterDrops.forEach((drop, i) => { drop.position.copy(waterFlowPath.getPointAt((time * .12 + i / waterDrops.length) % 1)); drop.scale.setScalar(.85 + Math.sin(time * 2 + i) * .15); });
+    webCursor.position.x = -3.1 + (time * .8) % 6.1;
+    webCursor.position.y = 2.8 + Math.sin(time * .9) * .3;
+    stackRings.forEach((ring, i) => { ring.position.y = 1.42 + i * .32 + Math.sin(time * 1.1 + i) * .15; ring.rotation.y = time * .28 + i; });
+    roleBeacons.forEach((beacon, i) => { beacon.rotation.y = time * .5 + i; beacon.scale.setScalar(1 + Math.sin(time * 1.2 + i) * .15); });
+    contactHalo.scale.setScalar(1 + Math.sin(time * 1.1) * .055);
+    contactHalo.rotation.z = Math.sin(time * .5) * .09;
     const index = Math.max(0, Math.min(chapters.length - 1, Math.round(playhead)));
     updateHud(index);
     progressBar.style.transform = `scaleX(${(playhead / 9).toFixed(4)})`;
     renderer.render(scene, camera);
-    if (playhead !== target) frame = requestAnimationFrame(render);
+    lastDrawTime = now;
+    frame = requestAnimationFrame(render);
   };
   function onScroll() { target = Math.max(0, Math.min(9, (scrollY - origin()) / segmentPixels)); if (!frame) frame = requestAnimationFrame(render); }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', resize);
+  addEventListener('visibilitychange', () => { if (!document.hidden && !frame) { lastFrameTime = performance.now(); frame = requestAnimationFrame(render); } });
   resize();
-  render();
 
   const destinations = { '#top': 0, '#about': 0, '#story': 1, '#work': 2, '#experience': 7, '#stack': 8 };
   document.querySelectorAll('.topbar a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
