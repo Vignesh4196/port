@@ -1,4 +1,7 @@
 import * as THREE from './vendor/three.module.js';
+import portraitImageUrl from './assets/vignesh-cutout.png';
+import phoneImageUrl from './assets/story-phone.png';
+import resumeDataUrl from './resume.pdf';
 
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -47,6 +50,7 @@ import * as THREE from './vendor/three.module.js';
   const progressCount = root.querySelector('.world-map-count');
   document.body.classList.add('world-on');
   document.querySelector('.reading-progress')?.remove();
+  document.querySelectorAll('.topbar a[download]').forEach(link => { link.href = resumeDataUrl; });
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#081420');
@@ -181,7 +185,7 @@ import * as THREE from './vendor/three.module.js';
   portraitTexture.colorSpace = THREE.SRGBColorSpace;
   const portraitSource = new Image();
   portraitSource.onload = () => { portraitCtx.drawImage(portraitSource, 0, 0, 512, 720); portraitTexture.needsUpdate = true; if (!frame) frame = requestAnimationFrame(render); };
-  portraitSource.src = 'assets/vignesh-cutout.png';
+  portraitSource.src = portraitImageUrl;
   const portraitPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.45, 6.22), new THREE.MeshBasicMaterial({ map: portraitTexture, depthTest: false, side: THREE.DoubleSide }));
   portraitPlane.position.set(-1.75, 3.48, 1.85);
   portraitPlane.rotation.y = .22;
@@ -217,7 +221,7 @@ import * as THREE from './vendor/three.module.js';
     const placard = screen(layer, 4.6, 1.15, labelTexture(words[i]), -.45, .18, 1.93); placard.rotation.x = -Math.PI / 2;
     layers.push(layer);
   });
-  const phoneImage = new THREE.TextureLoader().load('assets/story-phone.png');
+  const phoneImage = new THREE.TextureLoader().load(phoneImageUrl);
   phoneImage.colorSpace = THREE.SRGBColorSpace;
   const phoneSprite = (parent, width, height, x = 0, y = 3.4, z = 0) => {
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: phoneImage, transparent: true, depthWrite: false }));
@@ -314,7 +318,7 @@ import * as THREE from './vendor/three.module.js';
     action.removeAttribute('rel');
     if (chapter.jump !== undefined) { action.href = '#work'; action.onclick = event => { event.preventDefault(); jump(chapter.jump); }; }
     else if (chapter.project !== undefined) { action.href = '#project'; action.onclick = event => { event.preventDefault(); main.querySelectorAll('.work-item .case-link')[chapter.project]?.click(); }; }
-    else { action.onclick = null; action.href = chapter.href; if (chapter.download) action.download = 'Vignesh_M_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
+    else { action.onclick = null; action.href = chapter.download ? resumeDataUrl : chapter.href; if (chapter.download) action.download = 'Vignesh_M_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
     hud.classList.remove('world-hud-pop');
     void hud.offsetWidth;
     hud.classList.add('world-hud-pop');
