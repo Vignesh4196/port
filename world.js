@@ -18,15 +18,15 @@ import * as THREE from './vendor/three.module.js';
   renderer.toneMappingExposure = 1.15;
 
   const chapters = [
-    { eyebrow: '01 / THE DEVELOPER', title: 'Vignesh M.', copy: 'React Native and MERN developer from Chennai. I turn code into useful mobile and web products.', action: 'Download resume', href: 'resume.pdf', download: true },
-    { eyebrow: '02 / THE BUILD', title: 'Code becomes a product.', copy: 'React Native interfaces, Node and Express logic, and MongoDB data come together in one working app.', action: 'Explore my projects', jump: 2 },
+    { eyebrow: '01 / MEET THE DEVELOPER', title: 'Vignesh M.', copy: 'React Native and MERN developer in Chennai. I design and build mobile experiences, full-stack systems, and interfaces people can actually use.', action: 'Download resume', href: 'resume.pdf', download: true },
+    { eyebrow: '02 / HOW I BUILD', title: 'Code becomes a product.', copy: 'A connected journey from interface to API to data. Scroll through the work behind each experience.', action: 'Explore my projects', jump: 2 },
     { eyebrow: '03 / MOBILE SYSTEMS', title: 'HRMS mobile app.', copy: 'Attendance, payroll, tasks, employee profiles, documents, and onboarding in one mobile workflow.', action: 'Explore this project', project: 0 },
     { eyebrow: '04 / STREAMING', title: 'OTT platform.', copy: 'A cross-platform video experience with custom playback, history, subtitles, and adaptive streaming.', action: 'Explore this project', project: 1 },
     { eyebrow: '05 / APPLIED AI', title: 'Cyberbullying detection.', copy: 'Text and image analysis combined in a practical moderation system.', action: 'Explore this project', project: 2 },
     { eyebrow: '06 / SYSTEMS', title: 'Water monitoring.', copy: 'Pipeline monitoring, pressure alerts, and leak detection translated into a clear dashboard.', action: 'Explore this project', project: 3 },
     { eyebrow: '07 / WEB', title: 'Web lab.', copy: 'Responsive websites and browser tools, from a calculator to text-to-speech.', action: 'Explore this project', project: 4 },
-    { eyebrow: '08 / TOOLKIT', title: 'Built across the stack.', copy: 'React Native, React, Node.js, Express, MongoDB, Python, and the tools needed to ship.', action: 'Download resume', href: 'resume.pdf', download: true },
-    { eyebrow: '09 / EXPERIENCE', title: 'Learning by building.', copy: 'Billiontags Creations, GoGaga Entertainment, Leiten Technologies, and PWC International shaped my work.', action: 'Download resume', href: 'resume.pdf', download: true },
+    { eyebrow: '08 / EXPERIENCE', title: 'Learning by building.', copy: 'Billiontags Creations, GoGaga Entertainment, Leiten Technologies, and PWC International shaped my work alongside a B.E. in Computer Science.', action: 'Download resume', href: 'resume.pdf', download: true },
+    { eyebrow: '09 / TOOLKIT', title: 'Built across the stack.', copy: 'React Native, React, Node.js, Express, MongoDB, Python, and the tools needed to ship.', action: 'Download resume', href: 'resume.pdf', download: true },
     { eyebrow: '10 / CONTACT', title: 'Let’s build something.', copy: 'Have a product, a project, or a good problem to solve? I would like to hear about it.', action: 'Get in touch', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=vigneshms9962%40gmail.com&su=Portfolio%20inquiry', external: true },
   ];
 
@@ -34,7 +34,7 @@ import * as THREE from './vendor/three.module.js';
   root.className = 'world-root';
   root.setAttribute('role', 'main');
   root.setAttribute('aria-label', 'Vignesh M portfolio');
-  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">VIGNESH M <span> / REACT NATIVE + MERN</span></p><div class="world-portrait"><img src="assets/vignesh-cutout.png" alt="" /></div><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-actions"><a class="world-action" href="#"></a><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div></div><div class="world-map" aria-hidden="true"><span class="world-map-label">SCROLL TO TRAVEL</span><i><b></b></i><span class="world-map-count">01 / 10</span></div></div>`;
+  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">VIGNESH M <span> / REACT NATIVE + MERN</span></p><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-actions"><a class="world-action" href="#"></a><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a></div></div><div class="world-map" aria-hidden="true"><span class="world-map-label">SCROLL TO TRAVEL</span><i><b></b></i><span class="world-map-count">01 / 10</span></div></div>`;
   document.querySelector('.site-frame').append(root);
   root.querySelector('.world-canvas').append(renderer.domElement);
   const stage = root.querySelector('.world-stage');
@@ -43,17 +43,16 @@ import * as THREE from './vendor/three.module.js';
   const title = root.querySelector('.world-title');
   const copy = root.querySelector('.world-copy');
   const action = root.querySelector('.world-action');
-  const portrait = root.querySelector('.world-portrait');
   const progressBar = root.querySelector('.world-map i b');
   const progressCount = root.querySelector('.world-map-count');
   document.body.classList.add('world-on');
   document.querySelector('.reading-progress')?.remove();
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#f3f0e9');
-  scene.fog = new THREE.Fog('#f3f0e9', 31, 105);
+  scene.background = new THREE.Color('#081420');
+  scene.fog = new THREE.Fog('#081420', 36, 125);
   const camera = new THREE.OrthographicCamera(-14, 14, 9, -9, .1, 500);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb5b7b0, 2.0));
+  scene.add(new THREE.HemisphereLight(0xc8f9ff, 0x0b2943, 2.25));
   const sun = new THREE.DirectionalLight(0xffffff, 3.4);
   sun.position.set(20, 36, 30);
   sun.castShadow = true;
@@ -65,12 +64,12 @@ import * as THREE from './vendor/three.module.js';
   sun.shadow.bias = -.0003;
   scene.add(sun);
   const materials = {
-    ink: new THREE.MeshStandardMaterial({ color: '#122135', metalness: .33, roughness: .42 }),
-    navy: new THREE.MeshStandardMaterial({ color: '#0d2c56', metalness: .28, roughness: .42 }),
-    blue: new THREE.MeshStandardMaterial({ color: '#4e9ae9', metalness: .16, roughness: .44 }),
+    ink: new THREE.MeshStandardMaterial({ color: '#10243c', metalness: .35, roughness: .42 }),
+    navy: new THREE.MeshStandardMaterial({ color: '#155278', metalness: .28, roughness: .42 }),
+    blue: new THREE.MeshStandardMaterial({ color: '#3b9ddb', metalness: .16, roughness: .44 }),
     lime: new THREE.MeshStandardMaterial({ color: '#baff53', roughness: .5 }),
-    cream: new THREE.MeshStandardMaterial({ color: '#e9e8e2', roughness: .75 }),
-    green: new THREE.MeshStandardMaterial({ color: '#64b894', roughness: .52 }),
+    cream: new THREE.MeshStandardMaterial({ color: '#214456', roughness: .75 }),
+    green: new THREE.MeshStandardMaterial({ color: '#49c9a3', roughness: .52 }),
     red: new THREE.MeshStandardMaterial({ color: '#ec6e69', roughness: .5 }),
     glass: new THREE.MeshStandardMaterial({ color: '#8cc8e8', transparent: true, opacity: .55, metalness: .2, roughness: .25, side: THREE.DoubleSide }),
   };
@@ -106,8 +105,9 @@ import * as THREE from './vendor/three.module.js';
     return mesh;
   };
   const labelTexture = (text, tint = '#11243a') => canvasTexture(512, 128, (ctx, w, h) => {
-    ctx.fillStyle = '#f7f6f1'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = tint; ctx.font = '700 46px Arial'; ctx.fillText(text, 24, 82);
+    ctx.fillStyle = '#143248'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#42b5a1'; ctx.lineWidth = 5; ctx.strokeRect(3, 3, w - 6, h - 6);
+    ctx.fillStyle = '#e7fff6'; ctx.font = '700 46px Arial'; ctx.fillText(text, 24, 82);
   });
   const codeTexture = canvasTexture(640, 410, (ctx, w, h) => {
     ctx.fillStyle = '#101d2e'; ctx.fillRect(0, 0, w, h);
@@ -150,12 +150,12 @@ import * as THREE from './vendor/three.module.js';
     ['CALCULATOR', 'RESTAURANT', 'TEXT TO SPEECH'].forEach((s, i) => { ctx.fillStyle = ['#b8d9ed', '#e9d3bc', '#cce6d3'][i]; ctx.fillRect(42 + i * 187, 205, 170, 125); ctx.fillStyle = '#24384a'; ctx.font = '700 17px Arial'; ctx.fillText(s, 53 + i * 187, 270); });
   });
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(210, 90), new THREE.MeshStandardMaterial({ color: '#f4f0e8', roughness: .95 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(210, 90), new THREE.MeshStandardMaterial({ color: '#10273a', roughness: .95 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(72, -.42, 0);
   floor.receiveShadow = true;
   scene.add(floor);
-  const grid = new THREE.GridHelper(195, 65, '#c3d6d4', '#dbe4dd');
+  const grid = new THREE.GridHelper(195, 65, '#2c7788', '#1b4659');
   grid.position.set(72, -.39, 0);
   scene.add(grid);
   box(scene, 157, .07, 1.1, materials.ink, 72, -.25, 6.5);
@@ -163,14 +163,44 @@ import * as THREE from './vendor/three.module.js';
   const stations = [];
   for (let i = 0; i < 10; i++) {
     const group = new THREE.Group(); group.position.x = i * 16; scene.add(group); stations.push(group);
-    box(group, 11.2, .28, 9.4, i % 2 ? materials.cream : new THREE.MeshStandardMaterial({ color: '#e8efeb', roughness: .82 }), 0, -.17, 0);
+    box(group, 11.2, .28, 9.4, i % 2 ? materials.cream : new THREE.MeshStandardMaterial({ color: '#18384b', roughness: .82 }), 0, -.17, 0);
     box(group, 11.4, .14, 9.6, materials.ink, 0, -.38, 0);
-    const label = screen(group, 3.5, .88, labelTexture(`${String(i + 1).padStart(2, '0')} / ${['PROFILE','BUILD','HRMS','OTT','AI','WATER','WEB','STACK','ROLES','CONTACT'][i]}`), -3.6, .45, 4.56);
+    const label = screen(group, 3.5, .88, labelTexture(`${String(i + 1).padStart(2, '0')} / ${['PROFILE','BUILD','HRMS','OTT','AI','WATER','WEB','ROLES','STACK','CONTACT'][i]}`), -3.6, .45, 4.56);
     label.rotation.x = -Math.PI / 2;
   }
 
   // One connected developer world. The camera moves through it instead of changing pages.
-  const laptop = stations[0];
+  const profile = stations[0];
+  const portraitCanvas = document.createElement('canvas');
+  portraitCanvas.width = 512; portraitCanvas.height = 720;
+  const portraitCtx = portraitCanvas.getContext('2d');
+  const portraitGradient = portraitCtx.createLinearGradient(0, 0, 512, 720);
+  portraitGradient.addColorStop(0, '#237f86'); portraitGradient.addColorStop(1, '#0a2b4d');
+  portraitCtx.fillStyle = portraitGradient; portraitCtx.fillRect(0, 0, 512, 720);
+  const portraitTexture = new THREE.CanvasTexture(portraitCanvas);
+  portraitTexture.colorSpace = THREE.SRGBColorSpace;
+  const portraitSource = new Image();
+  portraitSource.onload = () => { portraitCtx.drawImage(portraitSource, 0, 0, 512, 720); portraitTexture.needsUpdate = true; if (!frame) frame = requestAnimationFrame(render); };
+  portraitSource.src = 'assets/vignesh-cutout.png';
+  const portraitPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.45, 6.22), new THREE.MeshBasicMaterial({ map: portraitTexture, depthTest: false, side: THREE.DoubleSide }));
+  portraitPlane.position.set(-1.75, 3.48, 1.85);
+  portraitPlane.rotation.y = .22;
+  portraitPlane.renderOrder = 3;
+  profile.add(portraitPlane);
+  const profileHalo = new THREE.Mesh(new THREE.TorusGeometry(2.85, .085, 16, 72), new THREE.MeshStandardMaterial({ color: '#62ead1', emissive: '#31c8b0', emissiveIntensity: 1.7, metalness: .55, roughness: .28 }));
+  profileHalo.position.set(-1.75, 3.25, .65);
+  profileHalo.rotation.y = .22;
+  profile.add(profileHalo);
+  const portraitBack = box(profile, 5.4, 6.4, .34, new THREE.MeshStandardMaterial({ color: '#0d3545', metalness: .26, roughness: .48 }), -1.75, 3.3, .34);
+  portraitBack.rotation.y = .22;
+  const profilePodium = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.8, .7, 48), materials.navy);
+  profilePodium.position.set(-1.75, .36, .7); profilePodium.castShadow = true; profile.add(profilePodium);
+  const profileRim = new THREE.Mesh(new THREE.TorusGeometry(3.5, .07, 10, 48), new THREE.MeshBasicMaterial({ color: '#8cf5d2' }));
+  profileRim.rotation.x = Math.PI / 2; profileRim.position.set(-1.75, .73, .7); profile.add(profileRim);
+  const laptop = new THREE.Group();
+  laptop.position.set(3.9, .3, -1.6);
+  laptop.scale.setScalar(.59);
+  profile.add(laptop);
   box(laptop, 6.7, .25, 4.5, materials.ink, .7, .42, .8);
   box(laptop, 6.7, 3.9, .22, materials.ink, .7, 2.35, -1.48);
   screen(laptop, 6.35, 3.58, codeTexture, .7, 2.35, -1.34);
@@ -229,7 +259,7 @@ import * as THREE from './vendor/three.module.js';
   screen(web, 8.25, 5.15, webTexture, .2, 3.3, -1.04);
   box(web, 5.5, .22, 2.3, materials.ink, .2, .2, 2.8);
 
-  const stack = stations[7];
+  const stack = stations[8];
   const stackNames = ['REACT', 'NODE', 'MONGO', 'PYTHON'];
   stackNames.forEach((name, i) => {
     const x = -3.8 + i * 2.55;
@@ -238,13 +268,18 @@ import * as THREE from './vendor/three.module.js';
     box(stack, 1.4, .2, 1.7, materials.ink, x, 1.2 + i * .32, -1.1);
   });
 
-  const roles = stations[8];
+  const roles = stations[7];
   const roleLabels = ['BILLIONTAGS', 'GOGAGA', 'LEITEN', 'PWC'];
   roleLabels.forEach((name, i) => {
     const x = -3.6 + i * 2.4;
     box(roles, 1.85, 2.0 + i * .58, 2.1, i % 2 ? materials.blue : materials.navy, x, 1.0 + i * .29, 0);
     screen(roles, 1.72, .55, labelTexture(name), x, 1.5 + i * .58, 1.07);
     box(roles, .5, .5, .5, materials.lime, x, 2.25 + i * .58, 0);
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) {
+      const height = 2.0 + i * .58;
+      const y = .35 + row * .37;
+      if (y < height - .5) box(roles, .36, .19, .03, row === 1 ? materials.lime : materials.green, x - .38 + col * .76, y, 1.07);
+    }
   });
 
   const contactWorld = stations[9];
@@ -259,7 +294,7 @@ import * as THREE from './vendor/three.module.js';
   const packets = Array.from({ length: 8 }, (_, i) => { const packet = box(scene, .55, .48, .55, packetMaterial, i * 20, .06, 6.5); return packet; });
   const clamp = x => Math.max(0, Math.min(1, x));
   const origin = () => root.getBoundingClientRect().top + scrollY;
-  let segmentPixels = innerHeight * 2.15;
+  let segmentPixels = innerHeight * 3.2;
   let target = 0;
   let playhead = 0;
   let frame = 0;
@@ -280,7 +315,6 @@ import * as THREE from './vendor/three.module.js';
     if (chapter.jump !== undefined) { action.href = '#work'; action.onclick = event => { event.preventDefault(); jump(chapter.jump); }; }
     else if (chapter.project !== undefined) { action.href = '#project'; action.onclick = event => { event.preventDefault(); main.querySelectorAll('.work-item .case-link')[chapter.project]?.click(); }; }
     else { action.onclick = null; action.href = chapter.href; if (chapter.download) action.download = 'Vignesh_M_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
-    portrait.classList.toggle('is-visible', index === 0);
     hud.classList.remove('world-hud-pop');
     void hud.offsetWidth;
     hud.classList.add('world-hud-pop');
@@ -295,7 +329,7 @@ import * as THREE from './vendor/three.module.js';
     camera.top = span / 2;
     camera.bottom = -span / 2;
     camera.updateProjectionMatrix();
-    segmentPixels = height * 2.15;
+    segmentPixels = height * 3.2;
     root.style.height = `${9 * segmentPixels + height}px`;
     onScroll();
   };
@@ -304,7 +338,7 @@ import * as THREE from './vendor/three.module.js';
     const now = performance.now();
     const elapsed = Math.min((now - lastFrameTime) / 1000, .12);
     lastFrameTime = now;
-    playhead += (target - playhead) * (1 - Math.exp(-4.1 * elapsed));
+    playhead += (target - playhead) * (1 - Math.exp(-2.7 * elapsed));
     if (Math.abs(target - playhead) < .0005) playhead = target;
     const x = playhead * 16;
     camera.position.set(x + 19 + Math.sin(playhead * .65) * 2.2, 21 + Math.sin(playhead * .42) * 2.2, 27 + Math.cos(playhead * .5) * 3.1);
@@ -327,7 +361,7 @@ import * as THREE from './vendor/three.module.js';
   resize();
   render();
 
-  const destinations = { '#top': 0, '#about': 0, '#story': 1, '#work': 2, '#stack': 7, '#experience': 8 };
+  const destinations = { '#top': 0, '#about': 0, '#story': 1, '#work': 2, '#experience': 7, '#stack': 8 };
   document.querySelectorAll('.topbar a[href^="#"]').forEach(anchor => anchor.addEventListener('click', event => {
     const chapter = destinations[anchor.getAttribute('href')];
     if (chapter === undefined) return;
