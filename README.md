@@ -1,6 +1,6 @@
 # M. Vignesh portfolio preview
 
-Double-click `index.html` in this folder to open the portfolio in Chrome or Edge. Scroll to move through the 3D scene.
+Double-click `index.html` in this folder to open the portfolio in Chrome or Edge. Scroll to move the camera forward through the 3D scene.
 
 The profile appears first. Scroll through the project, experience, skills, and contact scenes. Use **See all skills** for the full category list, or **Explore this project** for project details. The `screenshots` folder contains five current previews and `scroll-through-demo.mp4`.
 
