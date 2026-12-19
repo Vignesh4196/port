@@ -1,9 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="portfolio-booting">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#090c10" />
+  <style>
+    html.portfolio-booting,html.portfolio-booting body{background:#081420}
+    html.portfolio-booting .site-frame{visibility:hidden}
+    .portfolio-boot-screen{display:none}
+    html.portfolio-booting .portfolio-boot-screen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;gap:13px;color:#e8fff8;background:#081420;font:600 11px/1.4 monospace;letter-spacing:.14em}
+    .portfolio-boot-mark{width:36px;height:36px;display:grid;place-items:center;border:1px solid #57c7b1;border-radius:9px;color:#baff53;font:700 24px/1 sans-serif;letter-spacing:0}
+    .portfolio-boot-name small{display:block;margin-top:2px;color:#8eb6bb;font-size:8px;font-weight:400;letter-spacing:.1em}
+  </style>
+  <noscript><style>html.portfolio-booting .site-frame{visibility:visible}html.portfolio-booting .portfolio-boot-screen{display:none}</style></noscript>
+  <script>
+    window.portfolioFallback = () => {
+      document.querySelector('.world-root')?.remove();
+      document.body?.classList.remove('world-on');
+      document.documentElement.classList.remove('portfolio-booting');
+    };
+    window.addEventListener('error', event => {
+      if (/world\.bundle\.js(?:$|\?)/.test(event.filename || '')) window.portfolioFallback();
+    });
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <meta name="description" content="M. Vignesh — App developer building mobile and web products with React Native, React, Node.js, Express, and MongoDB." />
   <title>M. Vignesh — React Native & MERN Developer</title>
@@ -19,6 +38,7 @@
   <link rel="stylesheet" href="world.css" />
 </head>
 <body>
+  <div class="portfolio-boot-screen" role="status" aria-label="Loading portfolio"><span class="portfolio-boot-mark" aria-hidden="true">V</span><span class="portfolio-boot-name">M. VIGNESH<small>REACT NATIVE + MERN</small></span></div>
   <div class="site-frame">
     <header class="topbar">
       <a class="brand" href="#top"><span class="brand-icon">V<span>.</span></span><span>M. VIGNESH<br /><small>REACT NATIVE & MERN</small></span></a>
@@ -62,6 +82,6 @@
   </div>
   <script src="script.js"></script>
   <script src="story.js"></script>
-  <script src="world.bundle.js"></script>
+  <script src="world.bundle.js" onerror="window.portfolioFallback()"></script>
 </body>
 </html>

@@ -4,13 +4,15 @@ import phoneImageUrl from './assets/story-phone.png';
 import resumeDataUrl from './resume.pdf';
 
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const finishBoot = () => document.documentElement.classList.remove('portfolio-booting');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishBoot(); return; }
   const main = document.querySelector('main');
-  if (!main) return;
+  if (!main) { finishBoot(); return; }
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
   } catch (error) {
+    finishBoot();
     return;
   }
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, innerWidth < 760 ? 1 : 1.7));
@@ -213,7 +215,9 @@ import resumeDataUrl from './resume.pdf';
   const portraitTexture = new THREE.CanvasTexture(portraitCanvas);
   portraitTexture.colorSpace = THREE.SRGBColorSpace;
   const portraitSource = new Image();
-  portraitSource.onload = () => { portraitCtx.drawImage(portraitSource, 0, 0, 512, 720); portraitTexture.needsUpdate = true; if (!frame) frame = requestAnimationFrame(render); };
+  let portraitReady = false;
+  portraitSource.onload = () => { portraitCtx.drawImage(portraitSource, 0, 0, 512, 720); portraitTexture.needsUpdate = true; portraitReady = true; if (!frame) frame = requestAnimationFrame(render); };
+  portraitSource.onerror = () => { portraitReady = true; if (!frame) frame = requestAnimationFrame(render); };
   portraitSource.src = portraitImageUrl;
   const portraitPlane = new THREE.Mesh(new THREE.PlaneGeometry(4.45, 6.22), new THREE.MeshBasicMaterial({ map: portraitTexture, depthTest: false, side: THREE.DoubleSide }));
   portraitPlane.position.set(-1.75, 3.48, 1.85);
@@ -343,6 +347,7 @@ import resumeDataUrl from './resume.pdf';
   let playhead = 0;
   let frame = 0;
   let activeChapter = -1;
+  let bootFinished = false;
   let lastFrameTime = performance.now();
   let lastDrawTime = 0;
   const jump = index => scrollTo(0, origin() + index * segmentPixels);
@@ -424,6 +429,7 @@ import resumeDataUrl from './resume.pdf';
     hud.style.opacity = String(fade);
     hud.classList.toggle('is-transitioning', fade < .75);
     renderer.render(scene, camera);
+    if (portraitReady && !bootFinished) { bootFinished = true; finishBoot(); }
     lastDrawTime = now;
     frame = requestAnimationFrame(render);
   };
