@@ -58,7 +58,7 @@ import resumeDataUrl from './resume.pdf';
   root.className = 'world-root';
   root.setAttribute('role', 'main');
   root.setAttribute('aria-label', 'M. Vignesh portfolio');
-  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">M. VIGNESH <span> / REACT NATIVE + MERN</span></p><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-tags" aria-label="Skills and technologies"></div><div class="world-actions"><a class="world-action" href="#"></a><div class="world-social"><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a class="world-secondary world-phone" href="tel:+918428276594">CALL ↗</a></div></div></div><div class="world-map" aria-hidden="true"><span class="world-map-label">SCROLL TO TRAVEL</span><i><b></b></i><span class="world-map-count">01 / 10</span></div></div>`;
+  root.innerHTML = `<div class="world-stage"><div class="world-canvas" aria-hidden="true"></div><div class="world-wash"></div><div class="world-hud"><p class="world-signature">M. VIGNESH <span> / REACT NATIVE + MERN</span></p><p class="world-eyebrow"></p><h1 class="world-title"></h1><p class="world-copy"></p><div class="world-tags" aria-label="Skills and technologies"></div><div class="world-actions"><a class="world-action" href="#"></a><div class="world-social"><a class="world-secondary" href="https://github.com/Vignesh4196" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a class="world-secondary" href="https://www.linkedin.com/in/vignesh-m-a08bab259/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a class="world-secondary world-phone" href="tel:+918428276594">CALL ↗</a></div></div></div><div class="world-scroll-cue" aria-hidden="true"><span class="world-scroll-mouse"><i></i></span><span class="world-scroll-swipe">↑</span></div></div>`;
   document.querySelector('.site-frame').append(root);
   root.querySelector('.world-canvas').append(renderer.domElement);
   const stage = root.querySelector('.world-stage');
@@ -69,8 +69,7 @@ import resumeDataUrl from './resume.pdf';
   const tags = root.querySelector('.world-tags');
   const action = root.querySelector('.world-action');
   const phoneLink = root.querySelector('.world-phone');
-  const progressBar = root.querySelector('.world-map i b');
-  const progressCount = root.querySelector('.world-map-count');
+  const scrollCue = root.querySelector('.world-scroll-cue');
   document.body.classList.add('world-on');
   document.querySelector('.reading-progress')?.remove();
   document.querySelectorAll('.topbar a[download]').forEach(link => { link.href = resumeDataUrl; });
@@ -364,7 +363,7 @@ import resumeDataUrl from './resume.pdf';
     else if (chapter.project !== undefined) { action.href = '#project'; action.onclick = event => { event.preventDefault(); main.querySelectorAll('.work-item .case-link')[chapter.project]?.click(); }; }
     else if (chapter.skills) { action.href = '#skills'; action.onclick = event => { event.preventDefault(); skillsDialog.showModal(); }; }
     else { action.onclick = null; action.href = chapter.download ? resumeDataUrl : chapter.href; if (chapter.download) action.download = 'M_Vignesh_Resume.pdf'; if (chapter.external) { action.target = '_blank'; action.rel = 'noopener noreferrer'; } }
-    progressCount.textContent = `${String(index + 1).padStart(2, '0')} / 10`;
+    scrollCue.classList.toggle('is-hidden', index === chapters.length - 1);
   };
   const resize = () => {
     const width = innerWidth, height = innerHeight;
@@ -424,7 +423,6 @@ import resumeDataUrl from './resume.pdf';
     const fade = .28 + .72 * Math.max(0, Math.min(1, Math.abs(playhead - (Math.floor(playhead) + .75)) / .12));
     hud.style.opacity = String(fade);
     hud.classList.toggle('is-transitioning', fade < .75);
-    progressBar.style.transform = `scaleX(${(playhead / 9).toFixed(4)})`;
     renderer.render(scene, camera);
     lastDrawTime = now;
     frame = requestAnimationFrame(render);
